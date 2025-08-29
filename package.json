@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@shoelace-style/shoelace": "^2.20.1",
+    "fast-xml-parser": "^5.2.5",
     "lit": "^3.3.0"
   },
   "devDependencies": {

@@ -15,7 +15,7 @@ import { MyFileReader } from '../logic/file-reader';
 import { XmlBuilder } from '../logic/xml-parser/xml-builder';
 import { XmlParser } from '../logic/xml-parser/xml-parser';
 import { AddressCalcViewModelValidator } from '../logic/validator/address-calc-view-model-validator';
-import { IPAddressCalculatorFactory } from '../logic/calculator/ipaddress-calculator-factory';
+import { IPAddressCalculatorFactory } from '../logic/calculate/ipaddress-calculator-factory';
 import { Cidr } from '../model/cidr';
 import type { XmlStructure } from '../model/xml-structure';
 
@@ -59,6 +59,8 @@ export class MyAddressCalc extends LitElement {
     const mapper = new XmlMapper();
     const xml = XmlBuilder.build(mapper.toModel(this.viewModel));
     Downloader.download('address_calc.xml', xml);
+    const torst = new Torster('<strong>NOTIFICATION</strong> ファイルをダウンロードしました');
+    torst.toast(this);
   }
 
   /**
